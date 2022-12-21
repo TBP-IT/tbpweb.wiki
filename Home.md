@@ -1,4 +1,5 @@
-Welcome to the hknweb wiki!
+Welcome to the tbpweb wiki!
+Most content references HKN CompServ for now since this Wiki was copied off from them, but will be converted for reference to TBP's codebase in time
 
 This is a clearinghouse for information on the Django website, and technical information for compserv.
 
