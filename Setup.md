@@ -15,12 +15,13 @@ When `Unix` is used, it includes (not limited to) Linux, Windows WSL, and MacOS.
             * This is very important! If you do not select this option, your terminal won't work with Python!
             * If you already have Git Bash installed before, just redownload and rerun the EXE (no need to uninstall, but you may if you want or need to) and go through all the options (it should keep what you previously selected). On the **Configuring the terminal emulator** page, select `Use Windows' default console window`.
 * Miniconda (or Anaconda) + Python 3.7.3
-    * Our server will also use Miniconda to allow for some flexibility in installing packages without having to wait for OCF to install them for us, like upgrading the Python version. As of Fall 2022, we currently use Python 3.7.3.
+    * Our server will also use Miniconda to allow for some flexibility in installing packages without having to wait for OCF to install them for us, like upgrading the Python version. As of Spring 2023, we currently use Python 3.7.3.
     * Install instructions here: [[Setup Conda Environment]]
     * Commands Summary:
-        * Initial setup: `conda create -n hknweb python=<VERSION>`, where VERSION is the Python version used by `hknweb`. Use `make conda` instead which does this for you.
-        * Activate the conda environment with `conda activate hknweb` (do this every time you start developing on `hknweb`)
+        * Initial setup: `conda env create -f config/tbpweb-dev.yml`, uses a `yml` Conda environment configuration file to set up a `tbpweb-dev` environment (from environmental variables to Python Pip packages)
+        * Activate the conda environment with `conda activate tbpweb-dev` (do this every time you start developing on `tbpweb`)
         * Deactivate conda environment with `conda deactivate`
+        * Remove the conda environment with `conda env remove -n tbpweb-dev`
         * Disable automatic `base` environment activation with `conda config --set auto_activate_base false`
 * Ruby (OCF uses 2.7.7, but we can use 3.1.X)
     * Windows should use `Ruby+Devkit`
@@ -72,7 +73,7 @@ $ conda env create -f config/tbpweb-dev.yml     # create our Conda Environment a
 $ conda activate tbpweb-dev                     # enter our Conda Environment
 $ python manage.py makemigrations               # Create migrations files
 $ python manage.py migrate                      # apply all database changes
-$ python manage.py runserver 0.0.0.0:3000       # start local web server
+$ python manage.py runserver                    # start local web server (127.0.0.1:8000)
 $ conda deactivate                              # Exit the Conda Environment
 ```
 
@@ -82,9 +83,11 @@ Django will also require a working copy of MySQL (or MariaDB) for deployment. De
 
 To run the Django development server (which runs a web server locally), run
 ```sh
-$ python manage.py runserver 0.0.0.0:3000
+$ python manage.py runserver
 ```
-which will make the web site available at `http://localhost:3000`.
+which will make the web site available at `http://127.0.0.1:8000`.
+
+You may also use `python manage.py runserver 0.0.0.0:3000` to use `http://localhost:3000` or `http://0.0.0.0:3000`
 
 If you would like to access the admin interface in the local web server, run
 ```sh
