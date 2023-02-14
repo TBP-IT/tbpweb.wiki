@@ -206,7 +206,7 @@ Credit to [Justin James](https://digitaldrummerj.me/git-syncing-fork-with-origin
 ### Adding a remote repository as an upstream repository
 `git remote add upstream https://github.com/[Original Owner Username]/[Original Repository].git`
 
-e.g. `git remote add upstream https://github.com/compserv/hknweb.git` to set Compserv HKNWeb as the upstream
+e.g. `git remote add upstream https://github.com/TBP-IT/tbpweb.git` to set TBP's tbpweb as the upstream
 
 ### Merging or Rebasing upstream repo into your fork
 1. `git fetch upstream`
