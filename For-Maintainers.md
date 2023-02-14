@@ -1,14 +1,12 @@
 ## Overview
 
-This project will likely outlive many iterations of lead maintainers. I'd like for this project, and the committee, to implement the best lessons from its predecessors and peers: past HKN practices, OCF practices, and the wider open-source community and its trials.
+This project will likely outlive many iterations of lead maintainers. The expectation of the project and the committee is to implement the best lessons from its predecessors and peers: past software development practices, past officer experiences, OCF practices, and the wider open-source community and its trials.
 
-I will avoid specifying code-of-conduct practices, for now, trusting future maintainers to avoid conflict when possible and to invest in new developers over short-term progress.
-
-[@jameslzhu](https://github.com/jameslzhu)
+This article will avoid specifying code-of-conduct practices, for now, trusting future maintainers to avoid conflict when possible and to invest in new developers over short-term progress.
 
 ## Leadership
 
-* Have a Project Manager oversee the operation and logistics of the CompServ committee
+* Have a Project Manager oversee the operation and logistics of the TBP IT committee
     * This will be someone who has both experience and time to jumpstart ideas and help with immediate issues other committees have
     * This person will manage the meetings so that there can be the communication of what is done and needs to be done
 * At the discretion of each committee, the circulation of each member holding a leadership role is fine, and a backup can be made as well
@@ -22,7 +20,7 @@ We can enforce this at various levels:
 - **Style**: [PEP8][pep8]
 - **Coding**: linters ([pylint][pylint], [pycodestyle][pycodestyle], [pydocstyle][pydocstyle]), tests ([pytest][pytest], [tox][tox])
 - **Commit**: [pre-commit][pre-commit]
-- **Review**: [pull request reviews](https://github.com/compserv/hknweb/pulls), automated builds ([Travis CI][travis-ci]), automated analyses ([LGTM][lgtm])
+- **Review**: [pull request reviews](https://github.com/TBP-IT/tbpweb/pulls), automated builds ([Travis CI][travis-ci]), automated analyses ([LGTM][lgtm])
 
 At every level we should strive for the following (among others I've forgotten):
 - **Readability**: can future maintainers (or you in the near future) understand this? Or will they miss crucial context?
@@ -34,7 +32,7 @@ At every level we should strive for the following (among others I've forgotten):
 
 ### Authentication (optional)
 
-[Signing code][signing-code] with [GPG keys][gpg] gives us a (better) guarantee that code is written by contributors, and not by bad actors looking to compromise the site. This should be done for commits altering the encrypted [blackbox][blackbox] secrets.py file, on which rests the runtime security of hknweb.
+[Signing code][signing-code] with [GPG keys][gpg] gives us a (better) guarantee that code is written by contributors, and not by bad actors looking to compromise the site. This should be done for commits altering the encrypted [blackbox][blackbox] secrets.py file, on which rests the runtime security of tbpweb.
 
 ## Reviewing / merging code
 
@@ -50,7 +48,7 @@ This includes Travis CI tests: if it broke the build, you should probably fix th
 
 High-quality code is good. Long-term contributions are better.
 
-HKN, by its nature, has a high turnover rate, and compserv has always been small. Encouraging long-term contributions should be our first priority, over high-quality code. Allow good, but flawed, code to be merged, and teach people to write better code.
+Encouraging long-term contributions should be our first priority, over high-quality code. Allow good, but flawed, code to be merged, and teach people to write better code.
 
 Code can be fixed later, but only if someone is around to fix it.
 
@@ -137,7 +135,7 @@ jQuery is an (old) JS library designed to make DOM manipulation easier: getting 
 [reasonable-doubt]: https://en.wikipedia.org/wiki/Reasonable_doubt
 [signing-code]: https://help.github.com/en/github/authenticating-to-github/managing-commit-signature-verification
 [single-page-app]: https://en.wikipedia.org/wiki/Single-page_application
-[travis-ci]: https://travis-ci.com/compserv/hknweb
+[travis-ci]: https://travis-ci.com/
 [tox]: https://tox.readthedocs.io/en/latest/
 
 [angular]: https://angular.io/
