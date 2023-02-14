@@ -4,7 +4,7 @@
     * Database Management
 
 # Day 2: Git + Getting Started with Repos and Vagrant Local Environment
-* Follow instructions on the Comprehensive Setup [Please **READ EVERYTHING FIRST** before starting!!!!]: [[Comprehensive Setup (Forking, Cloning, and Vagrant VM)]]
+* Follow instructions on the Comprehensive Setup [Please **READ EVERYTHING FIRST** before starting!!!!]: [[Comprehensive Setup (Forking, Cloning, and Dev Environment)]]
 * Git guide: [[Git Guide]]
 
 
