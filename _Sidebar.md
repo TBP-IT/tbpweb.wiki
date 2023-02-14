@@ -22,8 +22,6 @@
 
 **Design**
 - [[Design]]
-- [[Course Map Design]]
-- [Features list](https://docs.google.com/document/d/12T8J810aOakQxeXlM3mCeHgf7Yvhz0ypjk3hDPenQo8/edit#)
 
 **Rails - unmaintained - leftover to serve as source of inspiration for other wiki pages**
 - [[Rails layout|rails-layout]]
