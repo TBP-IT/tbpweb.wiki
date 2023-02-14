@@ -1,15 +1,11 @@
 ## Quickstart
 
-All of the following commands should be done in the Virtual Environment inside Vagrant (after `source .venv/bin/activate`).
+All of the following commands should be done in the Conda Virtual Environment (after `conda activate tbpweb-dev`).
 
 This requires **fabric**, a Python SSH task runner, to be installed and accessible.
-As it is listed as a dependency in the requirements.txt, this can be installed with:
-```sh
-make install
-```
-If you already followed the instructions to set up Vagrant and dependencies inside [[Setup|Setup]], then you don't need to redo this step
+As it is listed as a dependency in the `config/requirements.txt`, it is installed via Pip during while the Conda environment is set up.
 
-Then, deploy a release with the following command in your Python virtualenv:
+Then, deploy a release with the following command in your Python:
 
 ```sh
 fab deploy
@@ -27,17 +23,19 @@ If you have no SSH key to the apphost (shame on you), and require password authe
 fab --prompt-for-login-password deploy
 ```
 
-The `prod` deploy config (in the fabfile) will fetch the `compserv/hknweb` repo's `master` branch over HTTPS, then extract it to a timestamped release folder under `~/hknweb/prod/releases`.
+The `prod` deploy config (in the fabfile) will fetch the `TBP-IT/tbpweb` repo's `master` branch over HTTPS, then extract it to a timestamped release folder under `~/tbpweb/prod/releases`.
 
-Then the timestamped folder will be linked to `~/hknweb/prod/current` and then restart the server (via `systemctl` [(see "Reloading")](#reloading))
+Then the timestamped folder will be linked to `~/tbpweb/prod/current` and then restart the server (via `systemctl` [(see "Reloading")](#reloading))
 
-This means that, by default, your commits **must be pushed to the "compserv" repo under the "master" branch** before deploying. It does not copy the code from your computer.
+This means that, by default, your commits **must be pushed to the "TBP-IT" repo under the "master" branch** before deploying. It does not copy the code from your computer.
 
 > Note: this does not require SSH access to the Github repo, only SSH access to the apphost.
 
-It is *highly recommended* that the [Travis CI job](https://travis-ci.org/compserv/hknweb/) be allowed to complete. This automatically sets up the latest commits on a brand-new Ubuntu 16.04 VM: installing dependencies, running SQL migrations, and running the Django system check (tests WIP). This offers confirmation (but not a guarantee) that the deployed code will run successfully.
+<!---
+It is *highly recommended* that the [Travis CI job](https://travis-ci.org/) be allowed to complete. This automatically sets up the latest commits on a brand-new Ubuntu 16.04 VM: installing dependencies, running SQL migrations, and running the Django system check (tests WIP). This offers confirmation (but not a guarantee) that the deployed code will run successfully.
+-->
 
-During the development of features to the Django website, the "fab" script is written where the `hknweb` website will always deploy to https://dev-hkn.eecs.berkeley.edu
+During the development of features to the Django website, the "fab" script is written where the `tbpweb` website will always deploy to https://tbp.berkeley.edu
 
 ## Custom deploys
 
@@ -74,12 +72,12 @@ Use:
 fab rollback --release <Timestamp of Folder>`
 ```
 
-replacing the `<Timestamp of Folder>` with only the Folder Name you want to rollback to in `~/hknweb/prod/releases/` (you don't need the full path, just the name of the specific folder inside the "releases" folder)
+replacing the `<Timestamp of Folder>` with only the Folder Name you want to rollback to in `~/tbpweb/prod/releases/` (you don't need the full path, just the name of the specific folder inside the "releases" folder)
 
 ### Manual Instructions
-1. SSH into the OCF Server at hkn@apphost.ocf.berkeley.edu
+1. SSH into the OCF Server at tbp@apphost.ocf.berkeley.edu
 
-2. Get the full path of the folder that you want to link (currently, all past versions of the website is located inside `~/hknweb/prod/releases/`). You may use `realpath <file or folder name>` to get the full path, where `<file or folder name>` is the name of the file starting from the current directory you are at on your terminal (replacing between and including the "<" and ">").
+2. Get the full path of the folder that you want to link (currently, all past versions of the website is located inside `~/tbpweb/prod/releases/`). You may use `realpath <file or folder name>` to get the full path, where `<file or folder name>` is the name of the file starting from the current directory you are at on your terminal (replacing between and including the "<" and ">").
 
 3. Get the path of the "current" folder (currently, all past versions of the website is located inside `~/hknweb/prod/current/`). You may also use `realpath <file or folder name>` to get the full path, where `<file or folder name>` is the name of the file starting from the current directory you are at on your terminal (replacing between and including the "<" and ">").
 
