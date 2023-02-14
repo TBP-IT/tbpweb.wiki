@@ -14,11 +14,6 @@ When `Unix` is used, it includes (not limited to) Linux, Windows WSL, and MacOS.
         * You can use the default options, **with one exception**: Select `Use Windows' default console window` in the **Configuring the terminal emulator** to use with Git Bash step. **Do not use "MinTTY"**.
             * This is very important! If you do not select this option, your terminal won't work with Python!
             * If you already have Git Bash installed before, just redownload and rerun the EXE (no need to uninstall, but you may if you want or need to) and go through all the options (it should keep what you previously selected). On the **Configuring the terminal emulator** page, select `Use Windows' default console window`.
-* `make` (GNU Make)
-    * Unix systems usually have this out of the box
-    * [Windows] Follow [instructions here using Winget](https://www.technewstoday.com/install-and-use-make-in-windows/#using-winget)
-        * **CORRECTION**: For **Steps 8 to 10**: Under `User variables` (top half section), click on `Path`, click on `Edit`, click on `New`, and enter `C:\Program Files (x86)\GnuWin32\bin`
-        * Article has other options too, but Winget is more out of the box. Next best thing is using Chocolatey which requires install of Chocolatey itself.
 * Miniconda (or Anaconda) + Python 3.7.3
     * Our server will also use Miniconda to allow for some flexibility in installing packages without having to wait for OCF to install them for us, like upgrading the Python version. As of Fall 2022, we currently use Python 3.7.3.
     * Install instructions here: [[Setup Conda Environment]]
@@ -27,61 +22,59 @@ When `Unix` is used, it includes (not limited to) Linux, Windows WSL, and MacOS.
         * Activate the conda environment with `conda activate hknweb` (do this every time you start developing on `hknweb`)
         * Deactivate conda environment with `conda deactivate`
         * Disable automatic `base` environment activation with `conda config --set auto_activate_base false`
+* Ruby (OCF uses 2.7.7, but we can use 3.1.X)
+    * Windows should use `Ruby+Devkit`
+    * Install "Compass": `gem install compass -v 1.0.3`
+    * Only purpose is to support the Compass Sass library that is in Ruby
 
 ## Instructions
 
-Once you've installed and setup the above programs, clone the repository to your computer:
+Create a fork of the program
+
+Once you've installed and setup the above programs, clone the forked repository to your computer:
 
 ```sh
-git clone https://github.com/compserv/hknweb
+git clone https://github.com/GITHUB_USERNAME/tbpweb
 ```
 
 Then, with a terminal, `cd` into your newly cloned repository:
 
 ```sh
-cd hknweb
+cd tbpweb
 ```
 
-Developing on `hknweb` requires a virtual environment so that every developer has the exact same development environment (i.e. Any errors that a developer has is not due to a difference in configuration). We will be using Conda Environments to make our virtual environment.
+Developing on `tbpweb` requires a virtual environment so that every developer has the exact same development environment (i.e. Any errors that a developer has is not due to a difference in configuration). We will be using Conda Environments to make our virtual environment.
 
 Others exist like Python's built-in [`venv`](https://docs.python.org/3/library/venv.html), but we won't use that here
 
-Create your Conda environment if you haven't done so already (if you don't know, go ahead and run the command anyway, it will safely pass through and not do anything if it exists):
+Create your Conda environment and install the Python Pip dependencies if you haven't done so already:
 
 ```sh
-$ make conda
+$ conda env create -f config/tbpweb-dev.yml
 ```
 
-This will create a Conda environment to keep as a standard between development environments. You will only need to
-wait for setup once. In the future, you may turn it on with `conda activate hknweb` and it will already be setup.
+This will create a Conda environment with all the Python Pip packages to keep as a standard between development environments. You will only need to
+wait for setup once. In the future, you may turn it on with `conda activate tbpweb-dev` and it will already be setup.
 
-If you need to create your Conda environment from scratch, this command creates our Conda Environment completely from scratch: `make conda-scratch`
+There is one difference in the Conda environment between Production and Development is the `TBPWEB_MODE` variable. During Production, the Conda environment variable will have a `production` value. During Development, the Conda environment variable will have a `dev` value. Look in the `config` folder's `dev` and `prod` `.yml` files to see how they work.
+
+If you need to create your Conda environment from scratch, this command creates our Conda Environment completely from scratch, simply run the command again
 
 Next, we need to have our current terminal/shell use the Conda environment we just created. We do this through:
 ```sh
-$ conda activate hknweb
-```
-
-Finally, we need to install all of our dependencies into the Conda Environment (and not the main computer system):
-```sh
-$ make install
+$ conda activate tbpweb-dev
 ```
 
 In summary, the setup looks like:
 ```sh
-$ cd hknweb                     # enter our main directory
-$ make conda                    # create our Conda Environment
-$ conda activate hknweb         # enter our Conda Environment
-$ make install                  # install our dependencies
-$ make migrate                  # apply all database changes
-$ make permissions              # initialize our database
-$ make dev                      # start local web server
-$ conda deactivate              # Exit the Conda Environment
+$ cd tbpweb                                     # enter our main directory
+$ conda env create -f config/tbpweb-dev.yml     # create our Conda Environment and install dependencies
+$ conda activate tbpweb-dev                     # enter our Conda Environment
+$ python manage.py makemigrations               # Create migrations files
+$ python manage.py migrate                      # apply all database changes
+$ python manage.py runserver 0.0.0.0:3000       # start local web server
+$ conda deactivate                              # Exit the Conda Environment
 ```
-
-You may notice many of our Makefile commands can be ran manually.
-
-We not only use Makefile commands to simplify and abstract away many commonly used development commands (especially setting the dev environment via `HKNWEB_MODE='dev'`), but also to sanity check to make sure we don't accidentally modify your main system (see how we call `python` in the Makefile).
 
 Django will also require a working copy of MySQL (or MariaDB) for deployment. Development just needs SQLite3.
 
@@ -89,13 +82,13 @@ Django will also require a working copy of MySQL (or MariaDB) for deployment. De
 
 To run the Django development server (which runs a web server locally), run
 ```sh
-$ make dev
+$ python manage.py runserver 0.0.0.0:3000
 ```
 which will make the web site available at `http://localhost:3000`.
 
 If you would like to access the admin interface in the local web server, run
 ```sh
-$ make createsuperuser
+$ python manage.py createsuperuser
 ```
 
 You will be prompted for some login info, after which you should be able to access the admin interface with your super user credentials at `http://localhost:3000/admin`.
