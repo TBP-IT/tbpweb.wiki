@@ -10,8 +10,6 @@
 
 # Day 3, 4, 5: Django Development Tutorials
 * Django Development Tutorials: [[Django Development Tutorial]]
-    * CompServ Candidates:
-        * Skip the “Important Supplemental Materials” section, since these mostly will be used for CompServ Officers
 * File System Layout: [[Layout]]
 
 
