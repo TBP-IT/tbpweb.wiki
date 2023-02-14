@@ -20,9 +20,6 @@
 - [[FAQ|faq]]
 - [[For Maintainers]]
 
-**Design**
-- [[Design]]
-
 **Rails - unmaintained - leftover to serve as source of inspiration for other wiki pages**
 - [[Rails layout|rails-layout]]
 - [[Rails deployment|rails-deploy]]
