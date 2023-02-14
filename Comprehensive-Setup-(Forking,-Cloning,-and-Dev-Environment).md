@@ -1,7 +1,7 @@
 **NOTICE: Please read the guide first before starting!!! Be familiar with the steps you will do before doing it!**
 
 1. Make sure “Git” works and it is connected to your GitHub Account (there is a way to do this later on in this step-by-step guide [see (*)])
-2. Go to the repo main page here: https://github.com/compserv/hknweb
+2. Go to the repo main page here: https://github.com/TBP-IT/tbpweb
 3. In the top-right corner of the page, click **Fork**.
 
 ![Fork Button](https://user-images.githubusercontent.com/29664484/175796819-1dd9ac04-b867-4866-8e21-1bd208ad83d2.png)
@@ -29,6 +29,6 @@
     * It’s in the “wiki” tab on top, and then “Setup” under the “Gude” on the right Table of Contents 
         * [HKN Wiki's Setup Page](https://github.com/compserv/hknweb/wiki/Setup) 
         * Read the entire guide
-        * Then, follow the instructions related to the [In summary, the setup looks like](https://github.com/compserv/hknweb/wiki/Setup#:~:text=In%20summary%2C%20the%20setup%20looks%20like%3A) part of the guide, referencing any related sections to setup your environment
-        * Lastly, Follow the [Development](https://github.com/compserv/hknweb/wiki/Setup#development) section of the “Setup” page (there is a “Development” section on the Table of Contents, but **not that one**).
-        * You may “make createsuperuser” if you want, or you can wait until development.
+        * Then, follow the instructions related to the [Instructions](https://github.com/TBP-IT/tbpweb/wiki/Setup#instructions) part of the guide, referencing any related sections to setup your environment
+        * Lastly, Follow the [Development](https://github.com/TBP-IT/tbpweb/wiki/Setup#development) section of the “Setup” page (there is a “Development” section on the Table of Contents, but **not that one**).
+        * You may use the Django command `createsuperuser` to create a Superuser if you want, or you can wait until development.
