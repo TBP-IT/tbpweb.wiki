@@ -12,7 +12,7 @@
     1. Create a Folder to later on store the Repo in (it will be a Folder and the Repo Folder inside)
          * **OR**
     2. Use the computer’s “root” folder or another place without a main folder
-    * The final result would be this kind of directory: “HKN_Web_Folder/hknweb”
+    * The final result would be this kind of directory: “TBPWeb_Folder/tbpweb”
 
         > **Why a Folder to put my local repository inside of?**
         > 
@@ -27,7 +27,7 @@
     * (*) This is where you may be asked to login to your GitHub. Do so here.
 8. Follow the relevant instructions in your respective organization’s GitHub Repo to test out the Development Environment Setup
     * It’s in the “wiki” tab on top, and then “Setup” under the “Gude” on the right Table of Contents 
-        * [HKN Wiki's Setup Page](https://github.com/TBP-IT/tbpweb/wiki/Setup)
+        * [TBP Wiki's Setup Page](https://github.com/TBP-IT/tbpweb/wiki/Setup)
         * Read the entire guide
         * Then, follow the instructions related to the [Instructions](https://github.com/TBP-IT/tbpweb/wiki/Setup#instructions) part of the guide, referencing any related sections to setup your environment
         * Lastly, Follow the [Development](https://github.com/TBP-IT/tbpweb/wiki/Setup#development) section of the “Setup” page (there is a “Development” section on the Table of Contents, but **not that one**).
