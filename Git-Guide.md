@@ -11,9 +11,11 @@ As a side note, if you're a fan of GUIs, you might want to consider downloading 
 
 On another note, you should skim this resource. The more experienced officers and alumni can advise you what commands to use as well as long you ask.
 
-## Other Resources
+## Start Reading Here
 * Git guide by CS 61B Fall 2021: https://inst.eecs.berkeley.edu/~cs61b/fa21/docs/using-git.html
     * Look at Sections A, B, C, and F
+
+## Other Resources
 * Interactive Git Guide: https://learngitbranching.js.org/
     * "Main":
         * Recommended Sections (in order of priority): "Introduction Sequence", "Ramping Up", Level 2 of "Moving Work Around", Level 1 and 2 of "A Mixed Bag"
@@ -85,6 +87,8 @@ These are some commands that you should know and are used for the majority of th
 - `checkout`
 - `checkout -b`
 - Use of wildcards, such as `.`, `..`, `*`, `-A`
+
+You can read more about them in the articles listed in the ["Start Reading Here" section](https://github.com/TBP-IT/tbpweb/wiki/Git-Guide#start-reading-here)
 
 ## Useful and Niche Git Commands
 
