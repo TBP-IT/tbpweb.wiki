@@ -9,7 +9,7 @@ Even if you can already use Git, there are two reasons you should read this foll
 
 As a side note, if you're a fan of GUIs, you might want to consider downloading a GUI for interacting with Git. One great choice is [Sourcetree](https://www.sourcetreeapp.com). If you use Sourcetree, all your changes and Git history can be easily visualized, and the commands will be more accessible without memorizing all the commands and their flags in the terminal. However, this GUI is _not_ more powerful than Git. The terminal version of Git is even more powerful; you just need to do some digging to discover all the functionalities. So if you're a fan of hacker-style maximum efficiency, you can stick to the terminal for now.
 
-On another note, you should skim this resource. The more experienced CompServ officers and alumni can advise you what commands to use as well as long you ask.
+On another note, you should skim this resource. The more experienced officers and alumni can advise you what commands to use as well as long you ask.
 
 ## Other Resources
 * Git guide by CS 61B Fall 2021: https://inst.eecs.berkeley.edu/~cs61b/fa21/docs/using-git.html
@@ -32,9 +32,9 @@ As a foreword, these are just general guidelines. There will often be scenarios 
 
 ### General procedure
 
-Do not work directly on the main repo! Fork the repo and do all work on your fork. If multiple people are working on a large project, it is okay to put that work in a branch of the main repo. Otherwise, keep your fork's master branch in sync with `compserv/master`, and do all of your work in your fork's other branches. For example, you might implement an rsvp bug fix in `origin/rsvp-bug` on your local fork. Create a separate branch for each independent project. This might seem unnecessary, but it keeps things much cleaner. If you ask "Why?" I ask, "Why not?" It's not like good hygiene is a big hassle.
+Do not work directly on the main repo! Fork the repo and do all work on your fork. If multiple people are working on a large project, it is okay to put that work in a branch of the main repo. Otherwise, keep your fork's master branch in sync with `tbpweb/master`, and do all of your work in your fork's other branches. For example, you might implement an rsvp bug fix in `origin/rsvp-bug` on your local fork. Create a separate branch for each independent project. This might seem unnecessary, but it keeps things much cleaner. If you ask "Why?" I ask, "Why not?" It's not like good hygiene is a big hassle.
 
-Rebase / Merge from `compserv/master` often, at the very least before you make a pull request. Fix all merge conflicts and migration conflicts before merging. Also, **NEVER force push** to the main repo, though it's okay to force push to your own fork occasionally.
+Rebase / Merge from `tbpweb/master` often, at the very least before you make a pull request. Fix all merge conflicts and migration conflicts before merging. Also, **NEVER force push** to the main repo, though it's okay to force push to your own fork occasionally.
 
 ### Committing
 
@@ -74,7 +74,7 @@ This is all very abstract, so make sure to check out [this interactive visualiza
 
 ## Common Git Commands
 
-These are some commands that you should know know and are used for the majority of the time in CompServ and in life. Of course, there are still tons of other git commands not listed in this document, but hopefully this is enough for you to go off of now.
+These are some commands that you should know and are used for the majority of the time (both here and in life). Of course, there are still tons of other git commands not listed in this document, but hopefully, this is enough for you to go off of now.
 
 - `add`
 - `rm [-r]`
@@ -90,7 +90,7 @@ These are some commands that you should know know and are used for the majority 
 
 These "advanced commands" aren't actually difficult to use at all, but are rarely used (hence "niche"). Most people just don't bother to learn about them. It is true that all those commands take a while to memorize, but it's totally worth it. Or you could just use Sourcetree.
 
-Now, I'm not gonna explain all of these commands in detail. You should google each one. We live in the Internet age. I believe in you.
+Now, I'm not gonna explain all of these commands in detail. Consider this section as a cheat-sheet or summary of commands. You should google each one. We live in the Internet age. I believe in you.
 
 ### reset
 
@@ -100,7 +100,7 @@ How do you specify a commit? Well, all commits have IDs. You can discover the ID
 
 ```
 git reset --hard c3f # go to the commit that has ID beggining with c3f
-git reset --hard compserv/master # go to the commit that the branch master on the compserv fork points to
+git reset --hard tbpweb/master # go to the commit that the branch master on the tbpwebfork points to
 git reset --hard HEAD~3 # go back three commits
 ```
 
@@ -118,23 +118,41 @@ git reset master file.txt # changes the staging area's file.txt to look like wha
 
 ### checkout
 
-`checkout` is `reset`'s twin. Commit-level `checkout` also moves you to another commit. The difference is that if you're on a branch, your `HEAD` moves, but your branch stays put. This is why you can use `checkout` to switch between branches without affecting those branches. If you switch to an arbitrary commit, you are now no longer on any branch. This is called a "detached HEAD."
+On a basic use level, `checkout` allows you to move your `HEAD` to another branch or commit. However, to use this command, you must `commit` or `stash` the work that you have that isn't committed. Git will remind you of this if you forget. In a way, `checkout` is `reset`'s twin. The difference is that if you're on a branch, your `HEAD` moves, but your branch stays put. This is why you can use `checkout` to switch between branches without affecting those branches. Commit-level `checkout` also moves you to another commit.
 
-File-level `checkout` is again completely different from commit-level `checkout`. Instead of changing the staging area like file-level `reset`, it changes the files directly, but keeps them unstaged.
+#### Branch Checkout
+
+To move to another branch (for example, we want to go to a branch called `bug-fix`) run the following command:
+
+```
+git checkout bug-fix
+```
+
+#### Commit Checkout
+
+If you switch to an arbitrary commit, you are now no longer on any branch. This is called a "detached HEAD." To move to another commit, instead of the branch name, you use either the entire commit id or the first 6 digits. Like so (if the commit starts with `a0da1e`):
+
+```
+git checkout a0da1e
+```
+
+#### File-level Checkout
+
+File-level `checkout` is again completely different from commit-level `checkout`. Instead of changing the staging area like file-level `reset`, it changes the files directly but keeps them unstaged.
 
 ```
 git checkout . # throw away all unstaged changes
 git checkout -- . # same as last one
-git checkout master file.txt # changes the contents of file.txt to what it looks like on branch master
+git checkout master file.txt # changes the contents of file.txt to what it looks like on branch master (can also use commit id)
 ```
 
 ### show
 
-`git show` displays information about a certain commit, including its commit message, author, time, and line changes (e.g. `git show c3f`, `git show HEAD~1`, `git show compserv/master`).
+`git show` displays information about a certain commit, including its commit message, author, time, and line changes (e.g. `git show c3f`, `git show HEAD~1`, `git show tbpweb/master`).
 
 ### diff
 
-`git diff` displays what changes you've made but not staged yet. `git diff HEAD` shows what changes you've staged. `git diff a b` shows the difference between `a` and `b` where `a` and `b` are commits (e.g. `c3f`, `HEAD~1`, `compserv/master`).
+`git diff` displays what changes you've made but not staged yet. `git diff HEAD` shows what changes you've staged. `git diff a b` shows the difference between `a` and `b` where `a` and `b` are commits (e.g. `c3f`, `HEAD~1`, `tbpweb/master`).
 
 ### revert
 
