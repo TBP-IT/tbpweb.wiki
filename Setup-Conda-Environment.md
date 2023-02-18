@@ -9,7 +9,9 @@ If you have Anaconda already, you can skip to the `Setup` instructions in the RE
 
 # Recommended Install Instructions
 Get the executables here: https://conda.io/projects/conda/en/latest/user-guide/install/
+
 Follow the `Regular Installation` instructions alongside the below instructions
+
 ## Unix (Windows WSL, Linux, MacOS)
 1. There are no options given during installation. Follow and complete it all normally.
 2. Disable automatic `base` environment activation with `conda config --set auto_activate_base false`. You can activate the base environment if you so choose manually anytime using `conda activate`.
