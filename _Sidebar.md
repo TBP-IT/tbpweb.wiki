@@ -8,6 +8,7 @@
 - [[Recommended Onboarding Pacing Schedule]]
 - [[Comprehensive Setup (Forking, Cloning, and Dev Environment)]]
 - [[Setup]]
+    - [[Setup Conda Environment]]
 - [[Django Development Tutorial]]
     - [[Supplemental Django Topics]]
 - [[Other Software Engineering Useful Topics]]
