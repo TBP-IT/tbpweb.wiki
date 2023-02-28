@@ -172,7 +172,7 @@ You might already know `git log`, which shows you your branch history. But did y
 
 ### stash
 
-`git stash` puts changes that you are not ready to commit somewhere else so you can get them back later. It's useful if you have unsaved changes that you don't want to commit right now, but an operation requires you to remove all unsaved changes (e.g. `checkout` or `rebase -i`).
+`git stash` puts changes that you are not ready to commit somewhere else so you can get them back later. It's useful if you have unsaved changes that you don't want to commit right now, but an operation requires you to remove all unsaved changes (e.g. `checkout` or `rebase -i`). Also useful for applying stashed changes across multiple branches.
 
 You can retrieve stashed changes with either:
 * `git stash apply` (reapplies the stashed changes to working directory without removing it in the stash)
