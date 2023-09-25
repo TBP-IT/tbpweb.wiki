@@ -205,7 +205,9 @@ Interactive `add` is an interface to add only certain changes. You can for examp
 
 ### cherry-pick
 
-This command can select any arbitrary commit add shove it into your own branch.
+This command can select any arbitrary commit, take the changes made during that commit, apply the changes (similar to "copying" the changes) to the commit you are on (which is `HEAD`), and create a new commit.
+
+TLDR is that it just copies the commit and it's changes, as a new commit
 
 ### clean
 
