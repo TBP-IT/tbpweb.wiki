@@ -27,6 +27,7 @@ When `Unix` is used, it includes (not limited to) Linux, Windows WSL, and MacOS.
     * Windows should use `Ruby+Devkit`
     * Install "Compass": `gem install compass -v 1.0.3`
     * Only purpose is to support the Compass Sass library that is in Ruby
+    * DO NOT install Ruby 3.2.X or beyond that, for "compass" compatibility. MacOS can install Ruby via Homebrew by: `brew install ruby@3.1`
 
 ## Instructions
 
