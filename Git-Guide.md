@@ -244,5 +244,5 @@ e.g. `git remote add upstream https://github.com/TBP-IT/tbpweb.git` to set TBP's
 ### Merging or Rebasing upstream repo into your fork
 1. `git fetch upstream`
 2. `git checkout master`
-3. `git merge upstream/master` or `git rebase upstream/master`
+3. `git merge upstream/master --ff-only` #ff-only is a failsafe to only update commit head. If Merge is needed, seek help!
 4. `git push origin master`
