@@ -3,7 +3,7 @@
     * Web 101
     * Database Management
 
-# Day 2: Git + Getting Started with Repos and Vagrant Local Environment
+# Day 2: Git + Getting Started with Repos and Conda Local Environment
 * Follow instructions on the Comprehensive Setup [Please **READ EVERYTHING FIRST** before starting!!!!]: [[Comprehensive Setup (Forking, Cloning, and Dev Environment)]]
 * Git guide: [[Git Guide]]
 
@@ -16,7 +16,7 @@
 # Day 6: Potpourri Topics - UI Design Decisions to Code [Optional, but good to know]
 * [[Other Software Engineering Useful Topics]]
 
-# Day 7: CompServ Specific Logistics [Officers Only]
+# Day 7: TBP Specific Logistics [Officers Only]
 * Important
     * [[Contribution Procedure]]
     * [[Deployment]]
